@@ -1,12 +1,3 @@
-// The smallest ASI plugin. If the message appears, the loader works.
-//
-// An ASI plugin is a DLL renamed to .asi. Ultimate ASI Loader loads it with LoadLibrary, then
-// calls its exported InitializeASI. Do your work there, not in DllMain. DllMain runs under the
-// loader lock, where showing a window, waiting on a thread, loading a DLL or using COM can
-// deadlock or crash the game. InitializeASI runs outside the lock, when the game's own code
-// starts (DontLoadFromDllMain=1).
-//
-// Other ASI loaders only call LoadLibrary, so DllMain starts the plugin when they load it.
 #include "pch.h"
 
 #include <windows.h>
