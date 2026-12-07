@@ -1,15 +1,46 @@
 # Crazy Taxi 3 Archipelago
-## How it works
-Customer destinations are shuffled into the item pool. Only customers that want to go to a collected destination will spawn.
-Each customer has a check. Deliver customers to their destinations to receive items, including more destinations.
-Select "Play for X Minutes" to enter free roam mode. There will be no game timer, allowing you to collect fares more easily. Customers whose fares you have already collected will no longer spawn.
-In Arcade mode, all customers you have the destination for will spawn, so you can go for a score attack with your current collection of destinations. Fares completed during this mode will still count for checks.
-Currently, Crazy X missions are not randomized.
 
-There is currently no goal implemented.
+Crazy Taxi 3 is an arcade delivery racing game where you collect fares by driving customers around the city. Travel through fictional versions of San Franciso, Las Vegas, and New York City in a frantic dash to make as much cash as you can before the meter runs out!
 
-## How to install
-Install an ASI loader, such as [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader). Create a `Plugins/` folder if one does not exist. Extract ct3-archipelago.asi and APCPP.dll into the plugins folder.
+## what is randomized
 
-## Building from source
+Collect items by driving customers to their destinations. Each customer pickup has a different item. There are 1000 in total.
+Your items are the destinations the customers want to go to. Customers will only appear if you can go their destination. You will start with only a few destinations available to you. As you collect more destinations, more customers will ask for rides.
+
+## how to play
+
+CT3 Archipelago has two game modes, you will need to play both to complete the game.
+
+### free roam
+
+In this mode, there is no time limit and you are free to cruise the city looking for customers to deliver. Customers whose fare you have already collected will not respawn, so if you see a customer, you know they have an item waiting for you. Use this mode to collect as many items as you can.
+
+### arcade
+
+Once you have enough destinations collected in Free Roam, put it to the test in Arcade. In this mode, the normal arcade rules of Crazy Taxi are live. All customers you have the destinations for will spawn, and it is up to you to deliver as many of them as you can before the time runs out. Fares taken in this mode will still reward items when you take a new customer.
+
+## completing the game
+
+In order to complete the game, you must achieve a Class S License in all three maps in Arcade mode. You will need a steady supply of customers to make enough cash, so only go for it once you have enough destinations to consistently find customers.
+
+## why do i keep finding "cash"?
+
+There are 1000 customers and only 110 destinations, so there are a lot of junk items in the pool. These are called Cash for aesthetic reasons, but currently serve no gameplay purpose.
+
+In the future there will be more settings to reduce the number of junk items in the world, but in the meantime this game may not be a good candidate for multiworld play.
+
+# installation
+
+Download [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases) (`dinput8.dll`) and place it in your Crazy Taxi 3 install folder, next to CT3.exe.
+
+Create a folder named `Plugins/`, if one does not already exist.
+Download the mod from the [Releases](https://github.com/Hamsterface/ct3-archipelago/releases) page and extract `ct3-archipelago.asi` and `APCpp.dll` into the `Plugins/` folder.
+
+## setup
+
+The first time the mod is run, it will create a config file at `Plugins/ct3-archipelago.ini`. This file contains the address, player name, and password that will be used to connect to the Archipelago server. By default, the game will try to connect to a local server as `Player1`.
+
+Edit `ct3-archipelago.ini` to the appropriate settings for your server, then restart the game. If it connects successfully, you will see the server message appear at the bottom of the main menu.
+
+# building from source
 Clone the submodules recursively. Build APCpp via CMake. Build the solution with Visual Studio.
