@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="ct3-archipelago/ct3-archipelago.vcxproj" Id="0d149f9c-1bc4-44fa-8e6f-54b42ca6c931" />
+</Solution>
