@@ -14,25 +14,7 @@
 
 #define MAX_CUSTOMERS 350
 
-// shadows DrawHUD
-int drawHUDHook()
-{
-    listenForMessage();
-    drawMessage(320, 410, true);
-    return DrawHUD();
-}
-
-// Disable timer in free roam
-int* timeAttackTimerHook() {
-    if (GameMode == FREE)
-    {
-        GameTime = 10800; // Set timer to always 3 minutes
-        TimeSinceFare = 0; // Do not warn the player to pick up customers
-        DistanceDrivenMiles = 8; // Disable easy early-game fare timer
-        return nullptr;
-    }
-    return DrawTimer_TimeAttack();
-}
+float distToCustomer = 0;
 
 float distanceSquared(Vector3 a, Vector3 b)
 {
@@ -44,17 +26,60 @@ float distanceSquared(Vector3 a, Vector3 b)
 int nearestValidPickup(Vector3 here, float maxRadiusSquared)
 {
     int result = -1;
-    float nearDist2 = INFINITY;
+    float nearDist2 = maxRadiusSquared;
     for (int i = 0; i < MAX_CUSTOMERS; i++)
     {
         PickupLocation location = PickupDataArray[i];
         if (isValidCustomer(CurrentMap, i, location, GameMode))
         {
             float d2 = distanceSquared(here, location.pos);
-            if (d2 < nearDist2 && d2 < maxRadiusSquared) result = i;
+            if (d2 < nearDist2)
+            {
+                result = i;
+                nearDist2 = d2;
+            }
         }
     }
+    distToCustomer = sqrt(nearDist2);
     return result;
+}
+
+float lastDist = INFINITY;
+
+// Disable timer in free roam
+int* timeAttackTimerHook() {
+    if (GameMode == FREE)
+    {
+        GameTime = 10800; // Set timer to always 3 minutes
+        TimeSinceFare = 0; // Do not warn the player to pick up customers
+        DistanceDrivenMiles = 8; // Disable easy early-game fare timer
+
+        if (!HaveCustomer)
+        {
+            int nearestCustomer = nearestValidPickup(PlayerPosition, INFINITY);
+            const int* color = hudColors[ORANGE];
+            if (distToCustomer < lastDist) color = hudColors[GREEN];
+            else if (distToCustomer > lastDist) color = hudColors[RED];
+            lastDist = distToCustomer;
+            SetHUDTextFont(HUDTextContext, 5);
+            SetHUDTextStyle(3);
+            SetHUDTextColor(color);
+            SetHUDTextPos(HUDTextContext, 30, 30);
+            if (nearestCustomer >= 0)
+                DrawHUDText(HUDTextContext, std::format("{}m to Fare {}", int(distToCustomer*.1), nearestCustomer+1).c_str());
+            else
+                DrawHUDText(HUDTextContext, "No Customers Available");
+        }
+        return nullptr;
+    }
+    return DrawTimer_TimeAttack();
+}
+
+int drawHUDHook()
+{
+    listenForMessage();
+    drawMessage(320, 410, true);
+    return DrawHUD();
 }
 
 int currentCustomer = -1;

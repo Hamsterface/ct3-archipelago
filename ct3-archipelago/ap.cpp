@@ -106,7 +106,9 @@ void sendFareCheck(int map, int customer)
 bool isValidCustomer(int map, int customer, PickupLocation location, int gameMode)
 {
     if (gameMode == CRAZYX) return true;
+    if (location.destinationData[0] == -1) return false;
     if (deliveredCustomers[map][customer] && gameMode == FREE) return false;
+
     if (location.destinationData[4] == -1)
     {   // single rider
         int destination = location.destinationData[1];

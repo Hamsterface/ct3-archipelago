@@ -9,7 +9,7 @@ FunctionPointer(int, CompleteFare, (), 0x473820);
 ThiscallFunctionPointer(int, SetHUDTextFont, (void* _this, int font), 0x4690f0);
 StdcallFunctionPointer(int, SetHUDTextStyle, (int style), 0x469b20);
 // four colors, gradient clockwise from top-left, rgb e.g. 0xffff00 is yellow
-StdcallFunctionPointer(void*, SetHUDTextColor, (int rgb[]), 0x469a60);
+StdcallFunctionPointer(void*, SetHUDTextColor, (const int rgb[]), 0x469a60);
 ThiscallFunctionPointer(void, SetHUDTextPos, (void* _this, int x, int y), 0x4696b0);
 ThiscallFunctionPointer(int, DrawHUDTextCentered, (void* _this, const char* text), 0x469f90);
 ThiscallFunctionPointer(double, DrawHUDText, (void* _this, const char* text), 0x469bf0);
