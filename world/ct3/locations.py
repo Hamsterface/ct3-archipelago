@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Location
 
-from . import lists
+from . import lists, items
 
 if TYPE_CHECKING:
     from .world import CT3World
@@ -31,6 +31,12 @@ LOCATION_NAME_TO_ID = {
     ALL_LOCATIONS[i]: (i + 1) for i in range(len(ALL_LOCATIONS))
 }
 
+UNUSED_LOCATIONS = [
+    name for name in ALL_LOCATIONS
+    if name in [WC_PICKUP_LOCATIONS[i] for i in lists.UNUSED_PICKUPS["wc"]]
+    or name in [GO_PICKUP_LOCATIONS[i] for i in lists.UNUSED_PICKUPS["go"]]
+    or name in [SA_PICKUP_LOCATIONS[i] for i in lists.UNUSED_PICKUPS["sa"]]
+]
 
 class CT3Location(Location):
     game = "Crazy Taxi 3"
@@ -42,14 +48,13 @@ def create_locations(world: CT3World) -> None:
     go_region = world.get_region("Glitter Oasis")
     sa_region = world.get_region("Small Apple")
 
-    # remove unused customers from the pool
-    # we keep them in the main structures to maintain correct indices
-    go_valid_locations_ = [name for name in GO_PICKUP_LOCATIONS]
-    invalid_locations = [id for id in lists.UNUSED_PICKUPS["go"]]
-    list.sort(invalid_locations, reverse=True)
-    for id in invalid_locations:
-        go_valid_locations_.pop(id)
+    # remove unused and disabled customers from pool
+    valid_locations = [
+        name for name in ALL_LOCATIONS
+        if name not in UNUSED_LOCATIONS
+        and name not in world.disabled_customers
+    ]
 
-    wc_region.add_locations({name: LOCATION_NAME_TO_ID[name] for name in WC_PICKUP_LOCATIONS})
-    go_region.add_locations({name: LOCATION_NAME_TO_ID[name] for name in go_valid_locations_})
-    sa_region.add_locations({name: LOCATION_NAME_TO_ID[name] for name in SA_PICKUP_LOCATIONS})
+    wc_region.add_locations({name: LOCATION_NAME_TO_ID[name] for name in WC_PICKUP_LOCATIONS if name in valid_locations})
+    go_region.add_locations({name: LOCATION_NAME_TO_ID[name] for name in GO_PICKUP_LOCATIONS if name in valid_locations})
+    sa_region.add_locations({name: LOCATION_NAME_TO_ID[name] for name in SA_PICKUP_LOCATIONS if name in valid_locations})

@@ -5,6 +5,7 @@
 #include "ap.h"
 #include "../APCpp/Archipelago.h"
 #include "hudmessage.h"
+#include "nlohmann/json.hpp"
 
 const int locationCount[3] = { 35, 40, 35 };
 const int customerCount[3] = { 323, 350, 329 };
@@ -72,29 +73,8 @@ void receiveReply(AP_SetReply reply)
     }
 }
 
-void init_ap(APConfig conf)
-{
-    AP_Init(conf.addr, "Crazy Taxi 3", conf.name, conf.pass);
-    AP_SetItemRecvCallback(receiveItem);
-    AP_SetItemClearCallback(clearAllItems);
-    AP_SetLocationCheckedCallback(setLocationChecked);
-    AP_RegisterSetReplyCallback(receiveReply);
-    AP_Start();
-}
-
 void sendFareCheck(int map, int customer)
 {
-    // these messages will be overwritten by the item text
-    // once ap hears back from the server if an item send was successful
-    if (deliveredCustomers[map][customer])
-    {
-        setMessage(std::format("Already Delivered Fare {}", customer+1), 300, RED);
-    }
-    else
-    {
-        setMessage(std::format("Sending Fare {} to AP", customer + 1), 300, RED);
-    }
-
     int id = customer;
     for (int i = 0; i < map; i++)
     {
@@ -166,7 +146,55 @@ void listenForMessage()
     }
 }
 
+void setDisabledCustomers(std::string jsonRaw)
+{
+    using nlohmann::json;
+    json data = json::parse(jsonRaw, nullptr, false);
+    if (data.is_discarded() || !data.is_array())
+    {
+        setMessage("Received invalid slot data!", 300, RED);
+        return;
+    }
+
+    for (int i = 0; i < data.size(); i++)
+    {
+        json customer = data[i];
+        if (!customer.is_number_integer())
+        {
+            setMessage("Invalid customer data!", 300, RED);
+            continue;
+        }
+
+        int id = customer.get<int>() - 1; // Archipelago locations are 1-indexed
+        int map = 0;
+        while (id >= customerCount[map])
+        {
+            id -= customerCount[map];
+            map++;
+            if (map >= 3)
+            {
+                setMessage("Invalid customer data!", 300, RED);
+                continue;
+            }
+        }
+        // add disabled customers to the delivered table to stop them
+        // from showing up in free roam
+        deliveredCustomers[map][id] = true;
+    }
+}
+
 void say(std::string message)
 {
     AP_Say(message);
+}
+
+void init_ap(APConfig conf)
+{
+    AP_Init(conf.addr, "Crazy Taxi 3", conf.name, conf.pass);
+    AP_SetItemRecvCallback(receiveItem);
+    AP_SetItemClearCallback(clearAllItems);
+    AP_SetLocationCheckedCallback(setLocationChecked);
+    AP_RegisterSetReplyCallback(receiveReply);
+    AP_RegisterSlotDataRawCallback("disabled_customers", setDisabledCustomers);
+    AP_Start();
 }

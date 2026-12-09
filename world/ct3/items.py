@@ -35,7 +35,7 @@ class CT3Item(Item):
     game = "Crazy Taxi 3"
 
 
-def get_random_filler_item_name(world: CT3World) -> str:
+def get_filler(world: CT3World) -> str:
     return "Cash"
 
 
@@ -45,21 +45,17 @@ def create_item(world: CT3World, name: str) -> CT3Item:
 
 
 def create_all_items(world: CT3World) -> None:
-    itempool: list[Item] = []
+    destinations = DESTINATIONS.copy()
 
-    itempool += [world.create_item(name) for name in WC_DEST_NAMES]
-    itempool += [world.create_item(name) for name in GO_DEST_NAMES]
-    itempool += [world.create_item(name) for name in SA_DEST_NAMES]
+    # start the player with random destinations
+    for item in world.starting_destinations:
+        destinations.remove(item)
+        world.push_precollected(world.create_item(item))
 
-    # start the player with 15 random destinations
-    world.random.shuffle(itempool)
-    starting_locations = [itempool.pop(0) for _ in range(15)]
-    for item in starting_locations: world.push_precollected(item)
+    itempool: list[Item] = [world.create_item(name) for name in destinations]
 
     unfilled = len(world.multiworld.get_unfilled_locations(world.player))
     filler_count = unfilled - len(itempool)
-    print(f"Crazy Taxi 3: {len(itempool)} items in pool, with {unfilled} locations to fill.")
-    print("Crazy Taxi 3: Creating "+str(filler_count)+" filler items...")
 
     itempool += [world.create_item("Cash") for _ in range(filler_count)]
 

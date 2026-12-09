@@ -9,9 +9,10 @@
 
 // add headers that you want to pre-compile here
 #include "framework.h"
-#include "MemAccess.h"
+#include "nlohmann/json.hpp"
 #undef max // a default include adds this macro that breaks simpleini
 #include "../simpleini/SimpleIni.h"
 #include "../APCpp/Archipelago.h"
+#include "MemAccess.h"
 
 #endif //PCH_H

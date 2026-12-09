@@ -4,6 +4,7 @@ from typing import Any
 from worlds.AutoWorld import World
 
 from . import items, locations, regions, rules, web_world
+from . import options as ct3_options
 
 
 class CT3World(World):
@@ -19,6 +20,17 @@ class CT3World(World):
     item_name_to_id = items.ITEM_NAME_TO_ID
 
     origin_region_name = "Menu"
+
+    options_dataclass = ct3_options.CT3Options
+    options: ct3_options.CT3Options
+
+    starting_destinations: list[str] = []
+    disabled_customers: list[str] = []
+
+
+    def generate_early(self):
+        self.starting_destinations = ct3_options.choose_starting_destinations(self)
+        self.disabled_customers = ct3_options.choose_disabled_customers(self)
 
 
     def create_regions(self) -> None:
@@ -40,8 +52,8 @@ class CT3World(World):
 
 
     def get_filler_item_name(self) -> str:
-        return items.get_random_filler_item_name(self)
+        return items.get_filler(self)
 
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        return {}
+        return { "disabled_customers": [locations.LOCATION_NAME_TO_ID[name] for name in self.disabled_customers] }

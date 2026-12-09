@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 def set_rules(world: CT3World) -> None:
     for i in range(lists.WC_PICKUP_COUNT):
         if i in lists.UNUSED_PICKUPS["wc"]: continue
+        if locations.WC_PICKUP_LOCATIONS[i] in world.disabled_customers: continue
         location = world.get_location(locations.WC_PICKUP_LOCATIONS[i])
         dests_needed = lists.WC_PICKUP_DESTINATIONS[i]
         items_needed = [items.WC_DEST_NAMES[d] for d in dests_needed]
@@ -20,6 +21,7 @@ def set_rules(world: CT3World) -> None:
 
     for i in range(lists.GO_PICKUP_COUNT):
         if i in lists.UNUSED_PICKUPS["go"]: continue
+        if locations.GO_PICKUP_LOCATIONS[i] in world.disabled_customers: continue
         location = world.get_location(locations.GO_PICKUP_LOCATIONS[i])
         dests_needed = lists.GO_PICKUP_DESTINATIONS[i]
         items_needed = [items.GO_DEST_NAMES[d] for d in dests_needed]
@@ -27,6 +29,7 @@ def set_rules(world: CT3World) -> None:
 
     for i in range(lists.SA_PICKUP_COUNT):
         if i in lists.UNUSED_PICKUPS["sa"]: continue
+        if locations.SA_PICKUP_LOCATIONS[i] in world.disabled_customers: continue
         location = world.get_location(locations.SA_PICKUP_LOCATIONS[i])
         dests_needed = lists.SA_PICKUP_DESTINATIONS[i]
         items_needed = [items.SA_DEST_NAMES[d] for d in dests_needed]

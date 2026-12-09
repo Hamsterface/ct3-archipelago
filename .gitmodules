@@ -4,3 +4,6 @@
 [submodule "APCpp"]
 	path = APCpp
 	url = https://github.com/N00byKing/APCpp
+[submodule "json"]
+	path = json
+	url = https://github.com/nlohmann/json

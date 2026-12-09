@@ -23,11 +23,11 @@ Once you have enough destinations collected in Free Roam, put it to the test in 
 
 In order to complete the game, you must achieve a Class S License in all three maps in Arcade mode. You will need a steady supply of customers to make enough cash, so only go for it once you have enough destinations to consistently find customers.
 
-## why do i keep finding "cash"?
+## what is "cash"?
 
-There are 1000 customers and only 110 destinations, so there are a lot of junk items in the pool. These are called Cash for aesthetic reasons, but currently serve no gameplay purpose.
+There are 1000 customer pickups and only 110 destinations, so there can be a lot of junk items in the pool. These are called Cash for aesthetic reasons, but currently serve no gameplay purpose.
 
-In the future there will be more settings to reduce the number of junk items in the world, but in the meantime this game may not be a good candidate for multiworld play.
+If every customer were included in the pool, there might be around a 9:1 ratio of junk to real items, and 1000 locations you would need to check. Use the "Junk Customers" setting to limit the number of extra customer pickups that will appear, and reduce the number of filler items sent to the multiworld.
 
 # installation
 
