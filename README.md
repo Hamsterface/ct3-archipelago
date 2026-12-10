@@ -4,8 +4,11 @@ Crazy Taxi 3 is an arcade delivery racing game where you collect fares by drivin
 
 ## what is randomized
 
-Collect items by driving customers to their destinations. Each customer pickup has a different item. There are 1000 in total.
-Your items are the destinations the customers want to go to. Customers will only appear if you can go their destination. You will start with only a few destinations available to you. As you collect more destinations, more customers will ask for rides.
+Collect items by driving customers to their destinations. Each customer pickup location has a different item.
+
+Your items are the destinations the customers want to go to. Customers will only appear if you can go their destination. You will start with only a few destinations available to you, and as you collect more destinations more customers will ask for rides.
+
+For example, the first customer on West Coast will only appear if you have found Cable Car Stop Top. Once you deliver the customer, you will be rewarded with an item from the pool, which could be a new destination.
 
 ## how to play
 

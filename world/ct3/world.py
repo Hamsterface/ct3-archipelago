@@ -9,7 +9,8 @@ from . import options as ct3_options
 
 class CT3World(World):
     """
-    Crazy Taxi 3 is an arcade delivery racing game where you collect fares by driving customers around the city. 
+    Crazy Taxi 3 is an arcade delivery racing game where you collect fares by driving customers around the city.
+    Collect items by taking fares to their destinations; collect available destinations as items.
     """
 
     game = "Crazy Taxi 3"
