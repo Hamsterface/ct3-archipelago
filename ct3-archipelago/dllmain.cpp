@@ -1,7 +1,6 @@
 #include "pch.h"
 
 #include <windows.h>
-#include <mutex>
 #include <string>
 #include <format>
 #include "MemAccess.h"
@@ -23,10 +22,10 @@ float distanceSquared(Vector3 a, Vector3 b)
 }
 
 // returns -1 if there are no valid customers
-int nearestValidPickup(Vector3 here, float maxRadiusSquared)
+int nearestValidPickup(Vector3 here, float maxRadius)
 {
     int result = -1;
-    float nearDist2 = maxRadiusSquared;
+    float nearDist2 = maxRadius * maxRadius;
     for (int i = 0; i < MAX_CUSTOMERS; i++)
     {
         PickupLocation location = PickupDataArray[i];
@@ -52,7 +51,8 @@ int* timeAttackTimerHook() {
     {
         GameTime = 10800; // Set timer to always 3 minutes
         TimeSinceFare = 0; // Do not warn the player to pick up customers
-        DistanceDrivenMiles = 8; // Disable easy early-game fare timer
+        DistanceDrivenDifficulty = 10; // Disable easy early-game fare timer
+        FrameCountDifficulty = 0; // Disable difficulty increase over time
 
         if (!HaveCustomer)
         {
@@ -75,23 +75,16 @@ int* timeAttackTimerHook() {
     return DrawTimer_TimeAttack();
 }
 
-int drawHUDHook()
-{
-    listenForMessage();
-    drawMessage(320, 410, true);
-    return DrawHUD();
-}
-
 int currentCustomer = -1;
 
 int startFareHook(float a1) 
 {
     if (GameMode == ARCADE || GameMode == FREE)
     {
-        currentCustomer = nearestValidPickup(PlayerPosition, 200 * 200);
+        currentCustomer = nearestValidPickup(PlayerPosition, 200);
         if (currentCustomer < 0)
         {
-            setMessage("Picked Up Invalid Customer", 300, RED);
+            setMessage("Picked Up Unknown Customer", 300, RED);
         }
     }
     return StartFare(a1);
@@ -116,7 +109,7 @@ void updateValidCustomers()
             else
             {
                 // mark customer with special state to say they could be valid later
-                if (spawnData->state >= 0) spawnData->state = -2;
+                if (spawnData->state == 0) spawnData->state = -2;
             }
         }
     }
@@ -134,7 +127,6 @@ int completeFareHook()
     if (currentCustomer >= 0)
     {
         sendFareCheck(CurrentMap, currentCustomer);
-        updateValidCustomers();
     }
 
     return CompleteFare();
@@ -148,6 +140,16 @@ int __stdcall arcadeLicenseHook(int score)
         sendLicense(CurrentMap);
     }
     return license;
+}
+
+int drawHUDHook()
+{
+    // we'll put onframe functions here as well
+    updateValidCustomers();
+
+    listenForMessage();
+    drawMessage(320, 410, true);
+    return DrawHUD();
 }
 
 int drawMenuHook()
