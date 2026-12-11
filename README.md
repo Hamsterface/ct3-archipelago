@@ -1,4 +1,5 @@
 # Crazy Taxi 3 Archipelago
+![Crazy Taxi 3 Archipelago Logo](https://repository-images.githubusercontent.com/1486386193/fcced182-c070-425b-89f7-07f005c781c0)
 
 Crazy Taxi 3 is an arcade delivery racing game where you collect fares by driving customers around the city. Travel through fictional versions of San Franciso, Las Vegas, and New York City in a frantic dash to make as much cash as you can before the meter runs out!
 
