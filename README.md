@@ -35,7 +35,7 @@ If every customer were included in the pool, there might be around a 9:1 ratio o
 
 # installation
 
-Download [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases) (`dinput8.dll`) and place it in your Crazy Taxi 3 install folder, next to CT3.exe.
+Download [Ultimate ASI Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader/releases) (`dinput8.dll` for Win32) and place it in your Crazy Taxi 3 install folder, next to CT3.exe.
 
 Create a folder named `Plugins/`, if one does not already exist.
 Download the mod from the [Releases](https://github.com/Hamsterface/ct3-archipelago/releases) page and extract `ct3-archipelago.asi` and `APCpp.dll` into the `Plugins/` folder.
