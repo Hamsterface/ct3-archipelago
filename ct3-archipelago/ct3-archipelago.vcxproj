@@ -178,6 +178,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="ap.h" />
+    <ClInclude Include="crazyx.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="hudmessage.h" />
     <ClInclude Include="pch.h" />
@@ -185,6 +186,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="ap.cpp" />
+    <ClCompile Include="crazyx.cpp" />
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="hudmessage.cpp" />
     <ClCompile Include="pch.cpp">

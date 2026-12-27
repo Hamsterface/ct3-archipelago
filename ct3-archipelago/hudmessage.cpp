@@ -10,6 +10,8 @@ MessageColors color = MessageColors::WHITE;
 
 void setMessage(std::string messageToDisplay, int framesToDisplay, MessageColors colorToDisplay)
 {
+	// prioritize keeping errors on screen
+	if (frames > 0 && color == RED && colorToDisplay != RED) return;
 	message = messageToDisplay;
 	frames = framesToDisplay;
 	color = colorToDisplay;

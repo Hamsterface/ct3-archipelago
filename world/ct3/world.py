@@ -57,4 +57,13 @@ class CT3World(World):
 
 
     def fill_slot_data(self) -> Mapping[str, Any]:
-        return { "disabled_customers": [locations.LOCATION_NAME_TO_ID[name] for name in self.disabled_customers] }
+        return {
+            "disabled_customers": [locations.LOCATION_NAME_TO_ID[name] for name in self.disabled_customers],
+            "settings":
+            {
+                "goal": int(self.options.goal),
+                "ss_unlock": int(self.options.ss_unlock),
+                "lvl3_unlock": int(self.options.lvl3_unlock),
+                "destination_percentage": int(self.options.destination_percentage)
+            }
+        }

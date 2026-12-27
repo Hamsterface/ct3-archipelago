@@ -14,3 +14,6 @@ bool isValidCustomer(int map, int customer, PickupLocation location, int gameMod
 void sendLicense(int map);
 void listenForMessage();
 void say(std::string message);
+bool isCXMissionUnlocked(int mission);
+bool isCXMissionCleared(int mission);
+void sendCXCheck(int mission);

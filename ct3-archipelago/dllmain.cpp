@@ -10,6 +10,7 @@
 #include "ap.h"
 #include "readini.h"
 #include "hudmessage.h"
+#include "crazyx.h"
 
 #define MAX_CUSTOMERS 350
 
@@ -45,8 +46,8 @@ int nearestValidPickup(Vector3 here, float maxRadius)
 
 float lastDist = INFINITY;
 
-// Disable timer in free roam
 int* timeAttackTimerHook() {
+    // Disable timer in free roam
     if (GameMode == FREE)
     {
         GameTime = 10800; // Set timer to always 3 minutes
@@ -72,7 +73,21 @@ int* timeAttackTimerHook() {
         }
         return nullptr;
     }
-    return DrawTimer_TimeAttack();
+
+    int* result = DrawTimer_TimeAttack();
+
+    // Don't let the game timeout on the last three missions
+    // 3-A and 3-B aren't that hard but S-S requires a specific strategy
+    // and I want this to be more accessible to players less knowledgeable abt CT3
+    // Will probably be an ini setting in the future
+    if (GameMode == CRAZYX)
+    {
+        if (CurrentMission > 21)
+        {
+            if (GameTime < 1) GameTime = 1;
+        }
+    }
+    return result;
 }
 
 int currentCustomer = -1;
@@ -202,8 +217,10 @@ void Init()
     // Disable timer in free roam
     WriteCall((void*)0x47277f, timeAttackTimerHook);
 
+    // Reward victory condition at end of arcade
     WriteCall((void*)0x49922f, arcadeLicenseHook);
 
+    // Replace menu text
     uint8_t textArcade[7] = "ARCADE";
     uint8_t textFreeRoam[10] = "FREE ROAM";
     uint8_t textDisabled[1] = "";
@@ -213,6 +230,28 @@ void Init()
     WriteData((void*)0x547efc, textDisabled);
     WriteData((void*)0x547f10, textFreeRoam);
     WriteData((void*)0x547f24, textArcade);
+
+    // Override the level name drawing and unlock all levels
+    WriteData<1>((void*)0x4891da, 0x90);
+    WriteCall((void*)0x4891db, showCXLevels);
+    WriteData<1>((void*)0x4891b4, 0x90);
+    WriteCall((void*)0x4891b7, showCXLevels);
+    WriteData<6>((void*)0x47ae3f, 0x90);
+    // But only select ones they have available
+    WriteCall((void*)0x488a77, selectCXMission);
+
+    // Hijack CX victory screens
+    // probably a better approach than this...
+    uint32_t addr[22] = {
+        0x47da7d, 0x47e31f, 0x47e596, 0x47e8ae, 0x47ed4a, 0x47f1bd,
+        0x47f6bd, 0x47fbed, 0x47fdbd, 0x480305, 0x48055d, 0x480755,
+        0x4808cd, 0x482d33, 0x48317e, 0x4844f1, 0x484744, 0x484b1f,
+        0x484fde, 0x4852ed, 0x485526, 0x485826
+    };
+    for (int i = 0; i < 22; i++)
+    {
+        WriteCall((void*)addr[i], missionClearHook);
+    }
 
     APConfig conf = readAPConfig("ct3-archipelago.ini");
     init_ap(conf);

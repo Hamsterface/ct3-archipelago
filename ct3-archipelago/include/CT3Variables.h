@@ -17,3 +17,4 @@ DataArray(PickupLocation, LoadedPickupLocations, 0x7bda50, 500);
 DataArray(CustomerSpawnData, CustomerSpawnDataArray, 0x7c1110, 350);
 
 DataPointer(void*, HUDTextContext, 0x7bd29c);
+DataPointer(void*, MenuHandler, 0x7c3c14);

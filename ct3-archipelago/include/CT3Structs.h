@@ -23,7 +23,7 @@ struct CustomerSpawnData
 
 enum CT3Map
 {
-    WEST_COAST, GLITTER_OASIS, SMALL_APPLE
+    WEST_COAST, GLITTER_OASIS, SMALL_APPLE, OTHER
 };
 
 enum GameModes
